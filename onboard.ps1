@@ -29,6 +29,15 @@ if($LASTEXITCODE -ne 0){throw 'STAGE_FAILED'}
 if($LASTEXITCODE -ne 0){throw 'COMMIT_FAILED'}
 $rules=Join-Path $stage 'lint/secret-patterns.txt'
 if(-not(Test-Path -LiteralPath $rules)){throw 'SECRET_RULES_MISSING'}
+# Decode git's UTF-8 path output correctly; otherwise non-ASCII skill filenames
+# become mojibake and the gate tries to read paths that do not exist on disk.
+$prevEnc=[Console]::OutputEncoding
+try{
+    [Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false)
+    $tracked=@(& git -C $stage -c core.quotepath=false ls-files)
+}finally{
+    [Console]::OutputEncoding=$prevEnc
+}
 foreach($line in [IO.File]::ReadAllLines($rules)){
     if($line -match '^\s*#' -or -not $line.Trim()){continue}
     $parts=$line -split "`t",3
@@ -36,7 +45,7 @@ foreach($line in [IO.File]::ReadAllLines($rules)){
     $rx=if($parts[1] -eq 'i'){'(?i:'+$parts[2]+')'}else{$parts[2]}
     # core.quotepath=false: git otherwise emits non-ASCII filenames as quoted octal
     # escapes, which become illegal Windows paths and break the initial secret gate.
-    foreach($name in @(& git -C $stage -c core.quotepath=false ls-files)){
+    foreach($name in $tracked){
         $text=[IO.File]::ReadAllText((Join-Path $stage $name))
         if([regex]::IsMatch($text,$rx)){throw ('INITIAL_SECRET_GATE: '+$name+' rule='+$parts[0]+'; value suppressed')}
     }
