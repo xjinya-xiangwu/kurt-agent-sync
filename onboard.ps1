@@ -34,7 +34,9 @@ foreach($line in [IO.File]::ReadAllLines($rules)){
     $parts=$line -split "`t",3
     if($parts.Count -lt 3){throw 'INVALID_SECRET_RULE'}
     $rx=if($parts[1] -eq 'i'){'(?i:'+$parts[2]+')'}else{$parts[2]}
-    foreach($name in @(& git -C $stage ls-files)){
+    # core.quotepath=false: git otherwise emits non-ASCII filenames as quoted octal
+    # escapes, which become illegal Windows paths and break the initial secret gate.
+    foreach($name in @(& git -C $stage -c core.quotepath=false ls-files)){
         $text=[IO.File]::ReadAllText((Join-Path $stage $name))
         if([regex]::IsMatch($text,$rx)){throw ('INITIAL_SECRET_GATE: '+$name+' rule='+$parts[0]+'; value suppressed')}
     }
