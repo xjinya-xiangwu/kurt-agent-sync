@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+home_win="${USERPROFILE:-$(cygpath -w "$HOME" 2>/dev/null || echo "$HOME")}"
+if [ $# -eq 0 ]; then
+  exec powershell -NoProfile -ExecutionPolicy Bypass -File "${home_win}\\Agent-sync\\go.ps1"
+else
+  exec powershell -NoProfile -ExecutionPolicy Bypass -File "${home_win}\\Agent-sync\\sync.ps1" "$@"
+fi

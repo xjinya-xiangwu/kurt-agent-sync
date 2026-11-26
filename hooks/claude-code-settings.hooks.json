@@ -1,0 +1,27 @@
+{
+  "_comment": "合并进 ~/.claude/settings.json 的 hooks 字段;先替换 __SIAH_SYNC_DIR__ 为 Agent-sync 本机路径",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"__SIAH_SYNC_DIR__\\broadcast\\siah-hooks.ps1\" -Event session-start -Agent claude-code"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"__SIAH_SYNC_DIR__\\broadcast\\siah-hooks.ps1\" -Event stop -Agent claude-code"
+          }
+        ]
+      }
+    ]
+  }
+}

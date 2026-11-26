@@ -1,0 +1,11 @@
+{
+  "name": "去除 AI 味道 PRO MAX 版",
+  "installedAt": 1792374103049,
+  "source": "marketplace",
+  "version": "1.0.0",
+  "skillId": "skill_2095278176394932224",
+  "pay_mode": 0,
+  "description_zh": "去除 AI 味道 PRO MAX 版——蒸馏自 12 个去 AI 味技能，专门针对「朱雀（腾讯 DetectAI）」检测器的五大维度（困惑度 / 突发性 / 语义连贯性 / 词汇分布 / 场景化同质化）做逆向工程，把 AI 率压到安全区。\n适用于自媒体（公众号 / 小红书 / 短视频脚本）、小说（网文 / 番茄过审）、文案（营销 / 品牌 / 带货）三类中文创作场景。",
+  "description_en": "De-AI Flavor PRO MAX — a distilled blend of 12 de-AI-writing skills. It reverse-engineers Tencent's Zhuque (DetectAI) detector across five dimensions (perplexity / burstiness / semantic coherence / vocabulary distribution / scene homogenization) to push AI-suspicion rates into the safe zone.\nCovers three Chinese writing scenarios: self-media (WeChat / Xiaohongshu / short-video scripts), fiction (web novels / Fanqie review), and copywriting (marketing / brand / sales).",
+  "iconSource": "letter:auto"
+}

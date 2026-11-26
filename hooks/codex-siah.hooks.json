@@ -1,0 +1,25 @@
+{
+  "_comment": "合并进 ~/.codex/hooks.json(只取 SessionStart/Stop 两个键的数组元素);先替换 __SIAH_SYNC_DIR__",
+  "SessionStart": [
+    {
+      "matcher": "",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"__SIAH_SYNC_DIR__\\broadcast\\siah-hooks.ps1\" -Event session-start -Agent codex"
+        }
+      ]
+    }
+  ],
+  "Stop": [
+    {
+      "matcher": "",
+      "hooks": [
+        {
+          "type": "command",
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"__SIAH_SYNC_DIR__\\broadcast\\siah-hooks.ps1\" -Event stop -Agent codex"
+        }
+      ]
+    }
+  ]
+}

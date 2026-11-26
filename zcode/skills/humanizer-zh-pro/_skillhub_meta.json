@@ -1,0 +1,23 @@
+{
+  "name": "中文降AI味（humanizer-zh）",
+  "installedAt": 1792373013351,
+  "source": "marketplace",
+  "version": "1.4.10",
+  "skillId": "skill_2104362219116597248",
+  "pay_mode": 0,
+  "examples_zh": [
+    "给这段公文去AI味，保留所有数据和政策名称",
+    "论文去AI：去掉这段摘要里的AI写作痕迹",
+    "帮我把这份月报改得自然有人味，别太机器腔"
+  ],
+  "examples_en": [
+    "De-AI this official document paragraph, keep all data and policy names",
+    "Humanize this paper abstract, remove AI-generated phrasing",
+    "Make this monthly report sound natural, less machine-like"
+  ],
+  "description_zh": "去除中文文本中的 AI 生成痕迹，使公文、月报、论文、宣传稿、汇报材料更自然、有人味。适用于编辑或审阅中文文本\"去AI腔\"。基于维基百科\"AI 写作特征\"指南扩充，并针对中文政务/学术文稿补充专项规则；按知网/万方/维普检测器校准，去AI前预估三平台AI率、改后附前后对照表。",
+  "description_en": "Remove AI-generated traces from Chinese text (official documents, monthly reports, academic papers, PR copy) to make it natural and human. Built on Wikipedia \"AI writing characteristics\" with extra rules for Chinese official/academic writing; calibrated against CNKI/Wanfang/VIP detectors, with pre/post three-platform AI-rate estimates.",
+  "iconSource": "https://openplatform-cdn.codebuddy.cn/public/common/capability_cover/2eccdcb3-2491-4b9c-9592-b60fe198e535/b75fb9f6-8267-4de4-8333-36ea97f6993e.png",
+  "iconLocalPath": "C:\\Users\\kurtx\\.workbuddy\\skills\\humanizer-zh-pro\\_icon.png",
+  "iconDownloadedFrom": "https://openplatform-cdn.codebuddy.cn/public/common/capability_cover/2eccdcb3-2491-4b9c-9592-b60fe198e535/b75fb9f6-8267-4de4-8333-36ea97f6993e.png"
+}

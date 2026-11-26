@@ -1,0 +1,13 @@
+﻿{
+  "schema": "agent-sync-routes/1",
+  "description": "Per-family conflict policies (v0.4). match is a .NET regex over '<pair-root>/<relative-path>'. Policies: section-union (markdown three-way union via git merge-file --union, baseline snapshot required, else falls back to archive-and-halt) | keep-both (remote wins canonical path, local variant shipped as <stem>.conflict-<ts>.local.<ext>) | device-local (single-writer: non-owner machine defers collection; requires owner = writer COMPUTERNAME) | oss-redirect (reserved for the D13 OSS channel; not wired yet, falls back to archive-and-halt) | archive-and-halt (both variants archived to _arbitration/ and sync halts - the never-silent default).",
+  "defaults": {
+    "policy": "archive-and-halt"
+  },
+  "families": [
+    { "match": "^zcode/memories-projects/.+\\.md$", "policy": "section-union" },
+    { "match": "^codex/memories/.+\\.md$", "policy": "section-union" },
+    { "match": "^projects/workspace-default/.+\\.md$", "policy": "section-union" },
+    { "match": "\\.(pptx|docx|xlsx|pdf|zip|7z|png|jpe?g|gif|mp4|mov)$", "policy": "keep-both" }
+  ]
+}

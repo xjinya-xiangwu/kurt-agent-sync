@@ -1,0 +1,51 @@
+{
+  "_comment": "合并进 ZCode cli 配置 hooks.events;先替换 __SIAH_SYNC_DIR__(正斜杠或双反斜杠均可)",
+  "SessionStart": [
+    {
+      "hooks": [
+        {
+          "type": "process",
+          "command": "powershell",
+          "args": [
+            "-NoProfile",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-File",
+            "__SIAH_SYNC_DIR__/broadcast/siah-hooks.ps1",
+            "-Event",
+            "session-start",
+            "-Agent",
+            "zcode"
+          ],
+          "enabled": true,
+          "timeoutMs": 15000,
+          "statusMessage": "siah sync pull"
+        }
+      ]
+    }
+  ],
+  "Stop": [
+    {
+      "hooks": [
+        {
+          "type": "process",
+          "command": "powershell",
+          "args": [
+            "-NoProfile",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-File",
+            "__SIAH_SYNC_DIR__/broadcast/siah-hooks.ps1",
+            "-Event",
+            "stop",
+            "-Agent",
+            "zcode"
+          ],
+          "enabled": true,
+          "timeoutMs": 15000,
+          "statusMessage": "siah sync commit"
+        }
+      ]
+    }
+  ]
+}

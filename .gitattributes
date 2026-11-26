@@ -1,0 +1,7 @@
+# LF-critical files: bash scripts and shims break when a Windows checkout
+# materializes CRLF (core.autocrlf=true converts on checkout by default).
+*.sh     text eol=lf
+bin/asyn text eol=lf
+
+# Content-addressed packets must retain exact UTF-8 bytes across Windows clones.
+contexts/** -text

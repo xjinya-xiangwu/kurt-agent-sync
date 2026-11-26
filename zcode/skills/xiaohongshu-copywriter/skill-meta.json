@@ -1,0 +1,26 @@
+{
+  "id": "xiaohongshu-copywriter",
+  "name": "小红书文案与运营助手",
+  "name_en": "Xiaohongshu Copywriter",
+  "description": "Write Xiaohongshu (RED) notes & copy and analyze accounts/content operations, comment replies, and trending/hot content.",
+  "description_zh": "写小红书笔记/种草文案，做账号与内容运营诊断，辅助评论回复，分析热门内容并给追热点选题。",
+  "description_en": "Write Xiaohongshu (RED) notes and copy, analyze account & content operations, assist comment replies, analyze trending/hot content, and suggest topics.",
+  "source": "xiaohongshu-copywriter",
+  "type": "skill",
+  "minWorkbuddyVersion": "4.24.0",
+  "version": "1.0.0",
+  "category": "内容营销",
+  "tags": ["小红书", "文案", "内容运营", "营销", "种草"],
+  "examples_zh": [
+    "帮我写一篇小红书种草笔记，推一款适合油皮的防晒",
+    "这个账号数据不好，帮我做个运营诊断和优化方案",
+    "这条评论怎么回？用户问怎么买、多少钱",
+    "最近什么内容火？帮我分析热门内容并给几个可蹭的选题"
+  ],
+  "examples_en": [
+    "Write a Xiaohongshu seeding note for an oil-skin sunscreen",
+    "My account data is bad, do an operation diagnosis and optimization plan",
+    "How should I reply to this comment asking to buy?",
+    "What content is trending? Analyze hot content and suggest topics"
+  ]
+}

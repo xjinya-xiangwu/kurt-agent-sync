@@ -1,0 +1,60 @@
+# secrets & runtime noise — never commit
+credentials.env
+credentials/*.dec
+credentials/*.dec.sha256
+credentials/local/
+mcp/generated/
+*.log
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+node_modules/
+__pycache__/
+.DS_Store
+Thumbs.db
+nul
+debug.log
+*.backup-*
+
+# R5（2026-10-05 评审）：秘密形态兜底——收集面含 workspace/memories，新建的凭据类文件不得入历史
+.env
+*.env
+*.key
+*.pem
+*.pfx
+*.p12
+*.token
+*token.txt
+*secret*
+# secrets-map.json is metadata-only (placeholder→target mapping + validators, NO values, spec §4.3) —
+# open/doctor break on fresh clones without it; same class of trap as lint/secret-patterns.txt below (2026-10-17)
+!credentials/secrets-map.json
+# the scan-rule file itself is the single source of truth shared by sync.ps1 + pre-push hook —
+# it must ship with the repo (fresh clones without it run BOTH gates as silent no-ops); 10-09 fix
+!lint/secret-patterns.txt
+credentials/*.enc.bak
+.sync.lock
+
+# v0.5 (2026-10-17, P0-1): 冲突败方原文只落本机 ~/.agent-sync/arbitration/，永不入仓——
+# 归档内容是 L2 私有原文（记忆/健康/偏好），入 git 即随远端外泄。仓库只收 arbitration-index.jsonl。
+_arbitration/
+
+# nested independent repos (sync via own remotes, see projects/trusted-projects.md)
+projects/workspace-default/ai-coldstart/
+
+# Persistent collection boundary (formerly only in a one-off wrapper)
+projects/workspace-default/Agent-sync/
+projects/workspace-default/**/.zcode/
+**/private/
+**/sessions/
+**/archived_sessions/
+**/.venv/
+**/venv/
+**/auth.json
+**/credentials.json
+**/provider_config.json
+*.export-tmp
+
+.agent-sync/
+Agent-sync.restore-*/
+Agent-sync.new-*/

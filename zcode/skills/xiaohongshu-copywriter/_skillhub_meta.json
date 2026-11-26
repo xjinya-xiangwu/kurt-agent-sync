@@ -1,0 +1,13 @@
+{
+  "name": "小红书文案与运营助手",
+  "installedAt": 1792374114226,
+  "source": "marketplace",
+  "version": "1.0.0",
+  "skillId": "skill_2097305288582955008",
+  "pay_mode": 0,
+  "description_zh": "生成并优化小红书笔记与文案，并做账号与内容运营分析、辅助评论回复、热门内容分析。当用户要写小红书/种草/笔记文案、取标题、诊断账号与内容运营、回复评论、分析热门内容或追热点选题时使用。",
+  "description_en": "Generates and improves Xiaohongshu (RED) notes & copy, and analyzes accounts, content operations, comment replies, and trending/hot content. Use when the user asks to write or polish Xiaohongshu copy or titles, diagnose account/content operations, reply to comments, or analyze trending content.",
+  "iconSource": "https://openplatform-cdn.codebuddy.cn/public/common/capability_cover/e26068bc-f8b7-4405-92d1-341db338a579/92132769-8037-4fec-aa53-59576a3d8abd.png",
+  "iconLocalPath": "C:\\Users\\kurtx\\.workbuddy\\skills\\xiaohongshu-copywriter\\_icon.png",
+  "iconDownloadedFrom": "https://openplatform-cdn.codebuddy.cn/public/common/capability_cover/e26068bc-f8b7-4405-92d1-341db338a579/92132769-8037-4fec-aa53-59576a3d8abd.png"
+}

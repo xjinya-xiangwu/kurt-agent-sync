@@ -1,0 +1,23 @@
+﻿{
+  "schema": "agent-sync-context/1",
+  "project_id": "project-slug",
+  "task_id": "task-slug",
+  "goal": "The current task objective",
+  "latest_request": "Latest user change, including requested delivery",
+  "scope": ["Explicit in-scope work"],
+  "constraints": ["No raw sessions, credentials or expanded authority"],
+  "decisions": ["Confirmed decisions only"],
+  "assumptions": ["Unverified assumptions and their cheapest test"],
+  "completed": [{"item": "Completed work", "evidence": "Verified commit/file/test/source reference"}],
+  "sources": [{"kind": "git", "ref": "Repository identity and full commit; no credentials in URL"}],
+  "local_only": ["Uncommitted changes and missing attachments, or empty array"],
+  "blockers": [],
+  "failed_attempts": [],
+  "next_steps": ["Concrete safe next action"],
+  "dependencies": ["Runtime, permissions and source requirements"],
+  "author": "actual-agent",
+  "data_class": "work",
+  "reviewed": false,
+  "parents": [],
+  "expires_at": "2026-10-17T00:00:00Z"
+}
